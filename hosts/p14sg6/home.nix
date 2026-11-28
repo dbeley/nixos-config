@@ -14,6 +14,7 @@
     # musescore
     nautilus
     # python3Packages.subliminal
+    quickemu
     shotcut
   ];
 

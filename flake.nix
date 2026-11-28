@@ -207,7 +207,6 @@
     };
     kite-browser = {
       url = "github:dbeley/kite-browser";
-      # Upstream tracks its own registry nixpkgs; follow ours instead.
       inputs.nixpkgs.follows = "nixpkgs";
     };
     autoscreen = {
