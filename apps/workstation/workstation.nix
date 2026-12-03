@@ -10,7 +10,7 @@
     imagemagick
     just
     keepassxc
-    libreoffice-stable
+    # libreoffice-stable # source build on aarch64 (no binary cache)
     nitch
     nix-tree
     p7zip
