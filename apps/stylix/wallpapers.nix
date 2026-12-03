@@ -96,6 +96,10 @@
       image = ./../../imgs/wallpapers/mnt-monogram-neon-glitch.png;
       imageScalingMode = "fill";
     };
+    "white-glow-blue" = {
+      image = ./../../imgs/wallpapers/white-glow-blue.png;
+      imageScalingMode = "fill";
+    };
   };
   defaultWallpaper = "abstract-light-rays";
 }

@@ -648,6 +648,7 @@ in
       "chawan"
       "code-agents"
       "python"
+      "kite"
     ];
     extraHomeModules = [
       ../hosts/pocket-reform/games.nix
@@ -657,7 +658,7 @@ in
       ../hosts/pocket-reform/default.nix
       ../hosts/pocket-reform/disko.nix
       {
-        my.stylix.wallpaper = "mnt-monogram";
+        my.stylix.wallpaper = "white-glow-blue";
       }
       ({ config, ... }: {
         hardware.mnt-pocket-reform.keyboardBacklight = {
