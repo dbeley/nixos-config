@@ -113,7 +113,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        treefmt-nix.follows = "treefmt-nix";
       };
     };
     agent-skills = {

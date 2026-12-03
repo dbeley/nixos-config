@@ -66,20 +66,14 @@ let
     doCheck = false;
   };
 
-  # Hermes discovers user memory providers at $HERMES_HOME/plugins/<name>/
-  # (directory scan, not entry points), and the plugin imports both packages
-  # absolutely, so both must live in hermes-agent's site-packages.
-  hermesAgent = pkgs.hermes-agent.overridePythonAttrs (old: {
-    dependencies = old.dependencies ++ [
-      mnemosyne
-      mnemosyne-hermes
-    ];
-  });
+  hermesAgent = pkgs.hermes-agent.withPythonPackages (_: [
+    mnemosyne
+    mnemosyne-hermes
+  ]);
 in
 {
   services.hermes-webui.agentPackage = lib.mkForce hermesAgent;
 
-  # MnemosyneMemoryProvider plugin dir; the package directory IS the plugin.
   home.file.".hermes/plugins/mnemosyne" = {
     source = "${mnemosyne-hermes}/${python.sitePackages}/mnemosyne_hermes";
   };
