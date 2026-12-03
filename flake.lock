@@ -765,11 +765,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795194986,
-        "narHash": "sha256-6R0nvmB9hTeKBSrFVXAMinZvYjMz9f4X4GRnOnxm/8c=",
+        "lastModified": 1796295432,
+        "narHash": "sha256-UixdVIjUY6G1h2kEYkEBapb/WlZQdItAtkp8KIr0IQk=",
         "owner": "dbeley",
         "repo": "nixos-mnt-pocket-reform",
-        "rev": "a6137c43856e24ffee1dee709295bac578589682",
+        "rev": "ff6895ad066b6116d6438436c086874abf1bffda",
         "type": "github"
       },
       "original": {
