@@ -50,12 +50,12 @@ root do not hit git's `safe.directory` checks.
 
 ## Rebuilding from NixOS
 
-Clone the repository and use the `pocket-reform` branch:
+The host is built from `main`; the former `pocket-reform` branch no longer
+exists:
 
 ```bash
 git clone https://github.com/dbeley/nixos-config.git
 cd nixos-config
-git checkout pocket-reform
 echo 'HOST=pocket-reform' > .env
 just boot      # or: just switch
 ```
