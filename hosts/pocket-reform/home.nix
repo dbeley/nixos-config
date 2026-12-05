@@ -21,9 +21,11 @@ in
     mpd.musicDirectory = lib.mkForce "${config.home.homeDirectory}/nfs/WDC14/Musique-Bandcamp";
   };
 
-  home.packages = [
-    pkgs.weechat
-    pkgs.profanity
+  home.packages = with pkgs; [
+    iamb
+    # zulip-term
+    # weechat
+    # profanity
   ];
 
   programs = {

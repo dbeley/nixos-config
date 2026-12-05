@@ -664,6 +664,7 @@ in
         hardware.mnt-pocket-reform.keyboardBacklight = {
           enable = true;
           color = config.lib.stylix.colors.withHashtag.base01;
+          brightness = 60;
         };
       })
     ];
