@@ -168,10 +168,6 @@ in
           enableTrickplayImageExtraction = false;
           extractTrickplayImagesDuringLibraryScan = false;
         };
-        YouTube = {
-          enableTrickplayImageExtraction = false;
-          extractTrickplayImagesDuringLibraryScan = false;
-        };
       };
     };
 
@@ -184,7 +180,7 @@ in
           isAdmin = true;
         };
       };
-      environmentFile = config.sops.secrets."navidrome_env".path;
+      environmentFile = secrets."navidrome_env".path;
       plugins.lyrics.enable = true;
       settings = {
         MusicFolder = "/mnt/nfs/WDC14/Musique/";
@@ -243,14 +239,13 @@ in
 
     vpn = {
       enable = true;
-      wgConfFile = config.sops.secrets."mullvad_wg".path;
+      wgConfFile = secrets."mullvad_wg".path;
     };
 
     pinchflat = {
-      enable = true;
-      secretsFile = config.sops.secrets."pinchflat_env".path;
+      enable = false;
+      secretsFile = secrets."pinchflat_env".path;
     };
-
   };
 
   users = {
