@@ -1,7 +1,7 @@
 {
   programs.zathura = {
     enable = true;
-    settings = {
+    options = {
       selection-clipboard = "clipboard";
     };
   };

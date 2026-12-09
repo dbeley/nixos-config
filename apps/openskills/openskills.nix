@@ -18,10 +18,6 @@
         subdir = "skills";
         idPrefix = "last30days";
       };
-      ip-as-logo = {
-        input = "ip-as-logo-skill";
-        subdir = ".";
-      };
       ponytail = {
         input = "ponytail";
         subdir = "skills";
@@ -33,31 +29,39 @@
         idPrefix = "hyperdroid";
       };
     };
-    skills = {
-      enableAll = [ "superpowers" ];
-      enable = [
-        "anthropic/skill-creator"
-        "anthropic/mcp-builder"
-        "anthropic/frontend-design"
-        "anthropic/webapp-testing"
-        "anthropic/claude-api"
-        "superpowers/systematic-debugging"
-        "superpowers/writing-plans"
-        "superpowers/test-driven-development"
-        "superpowers/brainstorming"
-        "superpowers/verification-before-completion"
-        "last30days/last30days"
-        "ip-as-logo"
-        "ponytail/ponytail"
-        "ponytail/ponytail-review"
-        "ponytail/ponytail-audit"
-        "ponytail/ponytail-debt"
-        "hyperdroid/android"
-        "hyperdroid/android-fastboot"
-        "hyperdroid/android-build"
-        "hyperdroid/lineageos"
-      ];
+    skills.enable = [
+      # writing/planning/review process
+      "superpowers/using-superpowers"
+      "superpowers/brainstorming"
+      "superpowers/writing-plans"
+      "superpowers/executing-plans"
+      "superpowers/dispatching-parallel-agents"
+      "superpowers/using-git-worktrees"
+      "superpowers/finishing-a-development-branch"
+      "superpowers/requesting-code-review"
+      "superpowers/receiving-code-review"
+      # implementation discipline
+      "superpowers/test-driven-development"
+      "superpowers/systematic-debugging"
+      "superpowers/verification-before-completion"
+      # lean-mode pair
+      "ponytail/ponytail"
+      "ponytail/ponytail-review"
+      "ponytail/ponytail-audit"
+      # skill authoring, UI work, web testing
+      "anthropic/skill-creator"
+      "anthropic/frontend-design"
+      "anthropic/webapp-testing"
+      # android (adb + gradle for the capacitor apps)
+      "hyperdroid/android"
+      "hyperdroid/android-build"
+      # /last30days command (apps/opencode, apps/pi)
+      "last30days/last30days"
+    ];
+    targets = {
+      agents.enable = true;
+      opencode.enable = true;
+      pi.enable = true;
     };
-    targets.agents.enable = true;
   };
 }

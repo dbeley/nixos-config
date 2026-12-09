@@ -61,12 +61,6 @@
       url = "github:SenchoPens/base16.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    bend = {
-      # Bend 2 (bendlang/bend), NOT nixpkgs' `bend` (that is the incompatible
-      # Bend 1). The upstream flake ships a prebuilt release binary.
-      url = "github:bendlang/bend";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     stylix = {
       url = "github:nix-community/stylix";
       inputs = {
@@ -131,10 +125,6 @@
     };
     last30days-skill = {
       url = "github:mvanhorn/last30days-skill";
-      flake = false;
-    };
-    ip-as-logo-skill = {
-      url = "github:s1dashu/ip-as-logo-skill";
       flake = false;
     };
     ponytail = {
