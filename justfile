@@ -10,6 +10,10 @@ test:
   @echo "Testing config for host $HOST"
   nh os test -H $HOST .
 
+check:
+  @echo "Running pre-commit checks"
+  nix build .#checks.x86_64-linux.pre-commit-check --max-jobs 2
+
 build:
   @echo "Building config for host $HOST"
   nh os build -H $HOST .

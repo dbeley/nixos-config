@@ -5,7 +5,7 @@ overlays in `modules/overlays.nix`, per-machine configs in `hosts/`, reusable
 app/desktop/server modules in `apps/` (one directory per app).
 
 There is NO `pkgs/` directory — custom packages are defined inline in their app module
-(e.g. `apps/mpdscrobble/package.nix`, `apps/autoscreen/autoscreen.nix`).
+(e.g. `apps/pi/pi.nix`, `apps/autoscreen/autoscreen.nix`).
 
 Hosts, profiles and apps change constantly, so no inventory is listed here. The
 authoritative sources are `rg 'hostName =' hosts/default.nix`, the `moduleProfiles`
@@ -17,7 +17,7 @@ attrset in `hosts/default.nix`, `ls apps/` and `just --list`.
 nix build .#checks.x86_64-linux.pre-commit-check --max-jobs 2
 ```
 
-Runs nixfmt, statix, deadnix, shellcheck, ruff and end-of-file-fixer. `nix flake check`
+Runs nixfmt, statix, deadnix, shellcheck, ruff and end-of-file-fixer (`just check`). `nix flake check`
 evaluates every host at once (12 GB+ RAM) and is not expected to run on a dev machine.
 
 - **Host change:** `nixos-rebuild dry-activate --flake .#<host>` or `just build`
