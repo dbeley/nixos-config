@@ -111,7 +111,8 @@ secrets-gen-key:
   @echo "This will overwrite existing key at ~/.config/sops/age/keys.txt"
   @echo "Press Ctrl+C to cancel or Enter to continue..."
   @read _
-  age-keygen -o ~/.config/sops/age/keys.txt
+  @mkdir -p ~/.config/sops/age
+  umask 077 && nix shell nixpkgs#age -c age-keygen -pq=false > ~/.config/sops/age/keys.txt
   @echo "New key generated. Public key:"
   @grep -o "age1[^ ]*" ~/.config/sops/age/keys.txt
   @echo "Update .sops.yaml with the new public key above"

@@ -253,6 +253,8 @@
               end-of-file-fixer.enable = true;
               ruff.enable = true;
               shellcheck.enable = true;
+              ripsecrets.enable = true;
+              detect-private-keys.enable = true;
             };
           };
         }
