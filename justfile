@@ -107,13 +107,16 @@ secrets-updatekeys file="secrets/secrets.yaml":
   SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt sops updatekeys {{file}}
 
 secrets-gen-key:
-  @echo "Generating new age key"
-  @echo "This will overwrite existing key at ~/.config/sops/age/keys.txt"
+  @echo "Generating a new post-quantum age key"
+  @echo "An existing key will be moved to ~/.config/sops/age/keys.txt.bak.<timestamp>"
   @echo "Press Ctrl+C to cancel or Enter to continue..."
   @read _
-  age-keygen -o ~/.config/sops/age/keys.txt
+  @command -v age-keygen >/dev/null || (echo "age-keygen not found in PATH" && exit 1)
+  @mkdir -p ~/.config/sops/age
+  @if [ -f ~/.config/sops/age/keys.txt ]; then mv ~/.config/sops/age/keys.txt ~/.config/sops/age/keys.txt.bak.$(date +%Y%m%d-%H%M%S); fi
+  age-keygen -pq -o ~/.config/sops/age/keys.txt
   @echo "New key generated. Public key:"
-  @grep -o "age1[^ ]*" ~/.config/sops/age/keys.txt
+  @grep -o "age1pq1[^ ]*" ~/.config/sops/age/keys.txt || (echo "ERROR: age-keygen did not produce a post-quantum key (need age >= 1.3.0)" && exit 1)
   @echo "Update .sops.yaml with the new public key above"
 
 secrets-test:
