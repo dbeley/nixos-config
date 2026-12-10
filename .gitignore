@@ -13,3 +13,13 @@ docs/
 .dolt/
 *.db
 .beads-credential-key
+
+# Age identities and stray key material must never be committed.
+# sops decrypts the tracked secrets/*.yaml; these patterns only catch
+# accidental local copies and migration leftovers.
+keys.txt
+age-keys.txt
+*.agekey
+AGE-SECRET-KEY*
+secrets/*.bak
+secrets/*.plain

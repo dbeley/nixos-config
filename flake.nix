@@ -253,6 +253,11 @@
               end-of-file-fixer.enable = true;
               ruff.enable = true;
               shellcheck.enable = true;
+              # Refuse commits that contain API tokens or private key material.
+              # The age identities themselves live outside the repo; these hooks
+              # catch stray copies and plaintext secrets before they reach git.
+              ripsecrets.enable = true;
+              "detect-private-keys".enable = true;
             };
           };
         }
