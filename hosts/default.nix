@@ -305,9 +305,9 @@ let
     code-agents = {
       home = [
         # ../apps/cursor/cursor.nix
-        # ../apps/opencode/opencode.nix
+        ../apps/opencode/opencode.nix
         ../apps/openskills/openskills.nix
-        # ../apps/pi/pi.nix
+        ../apps/pi/pi.nix
         # ../apps/oh-my-pi/oh-my-pi.nix
         # ../apps/oh-my-opencode/oh-my-opencode.nix
         # ../apps/hermes/hermes.nix
@@ -380,9 +380,6 @@ let
       system = [
         ../apps/nextcloud-server/default.nix
       ];
-    };
-    slskd = {
-      system = [ ../apps/slskd/default.nix ];
     };
     maloja = {
       system = [ ../apps/maloja/default.nix ];
@@ -821,7 +818,6 @@ in
       "paperless-ngx"
       "trek"
       "podman"
-      # "slskd"
       "maloja"
       "covertone"
     ];
