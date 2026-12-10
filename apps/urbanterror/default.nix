@@ -13,36 +13,24 @@ let
     "ut4_algiers"
     # "ut4_bohemia"
     "ut4_kingdom"
-    {
-      map = "ut4_austria";
-      settings.g_gametype = 0;
-    }
+    "ut4_austria"
     "ut4_sanc"
     "ut4_abbey"
-    {
-      map = "ut4_prague";
-      settings.g_gametype = 0;
-    }
+    # "ut4_prague"
     # "ut4_cascade"
     # "ut4_mandolin"
-    {
-      map = "ut4_uptown";
-      settings.g_gametype = 0;
-    }
+    "ut4_uptown"
     # "ut4_kingpin"
     # "ut4_elgin"
     # "ut4_oildepot"
     # "ut4_ghosttown"
     # "ut4_swim"
     # "ut4_prominence"
-    {
-      map = "ut4_ramelle";
-      settings.g_gametype = 0;
-    }
+    # "ut4_ramelle"
     # "ut4_raiders"
     "ut4_riyadh"
     # "ut4_mykonos_a17"
-    "ut4_eagle"
+    # "ut4_eagle"
     # "ut4_suburbs"
     # "ut4_subway"
     # "ut4_thingley"
@@ -53,23 +41,8 @@ let
     # "ut4_killroom"
     "ut4_casa"
   ];
-  defaultGametype = 3; # TDM
-  mapName = e: if builtins.isString e then e else e.map;
-  mapEntry =
-    e:
-    let
-      settings = {
-        g_gametype = defaultGametype;
-      }
-      // (if builtins.isString e then { } else e.settings or { });
-    in
-    ''
-      ${mapName e}
-      {
-      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "  ${n} ${sanitise v}") settings)}
-      }'';
-  mapcycleText = lib.concatStringsSep "\n" (map mapEntry mapCycle) + "\n";
-  startMap = mapName (lib.head mapCycle);
+  mapcycleText = lib.concatStringsSep "\n" mapCycle + "\n";
+  startMap = lib.head mapCycle;
 
   # Config values are read by the Quake 3 console parser: a bare quote would
   # truncate the directive and a semicolon would start a new command.
@@ -90,10 +63,8 @@ let
     auth_tags = 1;
     auth_cheaters = 1;
 
-    g_log = "games.log";
-    g_logsync = 1;
+    g_log = "";
     g_loghits = 0;
-    g_logroll = 0;
 
     g_referee = 0;
     g_refpass = "";
@@ -173,7 +144,7 @@ let
     g_meltdownTime = 60;
 
     bot_enable = 1;
-    bot_minplayers = 20;
+    bot_minplayers = 6;
 
     g_mapcycle = "mapcycle.txt";
   };
@@ -188,8 +159,6 @@ let
 
   mapcycle = pkgs.writeText "urbanterror-mapcycle.txt" mapcycleText;
 
-  # The engine reads configs from fs_homepath, which has to be writable; the
-  # store copy is the source of truth and is re-rendered on every start.
   prepare = pkgs.writeShellScript "urbanterror-prepare" ''
     set -eu
     : "''${rconpassword:?rconpassword is missing from the sops env file}"
@@ -225,6 +194,22 @@ let
     done < ${envFile} >> "$cfg"
 
     printf 'map %s\n' ${lib.escapeShellArg (sanitise startMap)} >> "$cfg"
+  '';
+
+  # fs_homepath must be $STATE_DIRECTORY itself: the engine only looks for
+  # configs in <fs_homepath>/<fs_game>, which is exactly where `prepare` writes
+  # server.cfg (`$STATE_DIRECTORY/q3ut4`).
+  start = pkgs.writeShellScript "urbanterror-start" ''
+    set -o pipefail
+    ${package}/bin/urbanterror-ded \
+      "+set fs_basepath ${package}/share/urbanterror" \
+      "+set fs_homepath $STATE_DIRECTORY" \
+      "+set fs_game q3ut4" \
+      "+set dedicated 2" \
+      "+set net_port ${toString port}" \
+      "+set com_hunkmegs 128" \
+      "+set sv_allowdownload 1" \
+      "+exec server.cfg"
   '';
 in
 {
@@ -267,20 +252,12 @@ in
       Group = "urbanterror";
       StateDirectory = "urbanterror";
       StateDirectoryMode = "0750";
+      # The engine always also creates $HOME/.q3a, so HOME has to point into the
+      # writable StateDirectory (ProtectSystem would reject e.g. /var/lib).
       Environment = [ "HOME=%S/urbanterror" ];
       EnvironmentFile = config.sops.secrets."urbanterror_env".path;
       ExecStartPre = prepare;
-      ExecStart = lib.concatStringsSep " " [
-        "${package}/bin/urbanterror-ded"
-        "+set fs_basepath ${package}/share/urbanterror"
-        "+set fs_homepath %S/urbanterror"
-        "+set fs_game q3ut4"
-        "+set dedicated 2"
-        "+set net_port ${toString port}"
-        "+set com_hunkmegs 128"
-        "+set sv_allowdownload 1"
-        "+exec server.cfg"
-      ];
+      ExecStart = start;
       Restart = "on-failure";
       RestartSec = 10;
       TimeoutStopSec = 20;
