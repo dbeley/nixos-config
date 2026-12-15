@@ -24,7 +24,11 @@ in
             "8.8.8.8"
           ];
           upstream_mode = "parallel";
+          ratelimit = 200;
+          ratelimit_subnet_len_ipv4 = 32;
+          ratelimit_subnet_len_ipv6 = 128;
         };
+        filtering.blocked_response_ttl = 300;
       };
     };
 
