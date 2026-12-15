@@ -16,6 +16,15 @@ in
       text = builtins.toJSON {
         "$schema" = "https://opencode.ai/config.json";
         share = "disabled";
+
+        permissions = [
+          {
+            action = "*";
+            resource = "*";
+            effect = "allow";
+          }
+        ];
+
         model = "opencode-go/deepseek-v4.1-flash";
 
         tool_output = {
