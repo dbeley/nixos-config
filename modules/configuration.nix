@@ -67,24 +67,29 @@
     };
   };
 
-  users.mutableUsers = lib.mkDefault true;
-  users.users.${user} = {
-    isNormalUser = true;
-    description = (lib.toUpper (lib.substring 0 1 user)) + (lib.substring 1 (-1) user);
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-      "video"
-      "dialout"
-    ];
-    shell = pkgs.fish;
-    ignoreShellProgramCheck = true;
+  users = {
+    mutableUsers = lib.mkDefault true;
+    groups.media.gid = lib.mkDefault 169;
+    users.${user} = {
+      isNormalUser = true;
+      description = lib.toSentenceCase user;
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+        "video"
+        "dialout"
+        "media"
+      ];
+      shell = pkgs.fish;
+      ignoreShellProgramCheck = true;
+    };
   };
 
   environment = {
     shells = [ pkgs.fish ];
 
     systemPackages = with pkgs; [
+      dix
       nfs-utils
       rsync
       strace
