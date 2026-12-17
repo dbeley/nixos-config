@@ -11,6 +11,7 @@
     feishin
     heroic
     jellyfin-media-player
+    losslesscut
     # musescore
     nautilus
     # python3Packages.subliminal

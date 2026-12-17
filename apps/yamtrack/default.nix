@@ -55,7 +55,7 @@ in
   systemd.tmpfiles.rules = [
     "d ${dataDir} 0755 root root -"
     "d ${dataDir}/db 0755 root root -"
-    "d ${dataDir}/redis-data 0755 root root -"
+    "d ${dataDir}/redis-data 0755 999 1000 -"
   ];
 
   sops.secrets."yamtrack_env" = {
