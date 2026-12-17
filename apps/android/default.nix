@@ -10,4 +10,6 @@
   systemd.tmpfiles.rules = [
     "d /var/cache/ccache 0775 root nixbld -"
   ];
+
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 }
