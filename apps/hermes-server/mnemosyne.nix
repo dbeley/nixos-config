@@ -72,11 +72,15 @@ let
   ]);
 in
 {
-  services.hermes-webui.agentPackage = lib.mkForce hermesAgent;
+  systemd.user.services.hermes-gateway.Service.ExecStart =
+    lib.mkForce "${hermesAgent}/bin/hermes gateway run";
 
   home.file.".hermes/plugins/mnemosyne" = {
     source = "${mnemosyne-hermes}/${python.sitePackages}/mnemosyne_hermes";
   };
 
-  home.packages = [ mnemosyne ];
+  home.packages = [
+    hermesAgent
+    mnemosyne
+  ];
 }

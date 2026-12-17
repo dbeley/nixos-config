@@ -2,17 +2,11 @@
   config,
   lib,
   user,
-  inputs,
   domain,
   ...
 }:
 {
-  imports = [ inputs.hermes-webui-nix.nixosModules.default ];
-  services.hermes-webui = {
-    enable = true;
-    port = 8787;
-    inherit user;
-  };
+  users.users.${user}.linger = true;
 
   networking.firewall.allowedTCPPorts = lib.mkForce (
     [
@@ -28,7 +22,7 @@
       useACMEHost = domain;
       forceSSL = true;
       locations."/" = {
-        proxyPass = "http://127.0.0.1:8787";
+        proxyPass = "http://127.0.0.1:9120";
         proxyWebsockets = true;
         recommendedProxySettings = true;
       };

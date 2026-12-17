@@ -155,13 +155,6 @@
         flake-utils.follows = "flake-utils";
       };
     };
-    hermes-webui-nix = {
-      url = "github:dbeley/hermes-webui-nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        llm-agents.follows = "llm-agents";
-      };
-    };
     mnemosyne = {
       url = "github:mnemosyne-oss/mnemosyne";
       flake = false;

@@ -1,28 +1,49 @@
 {
   config,
-  inputs,
+  lib,
   pkgs,
   ...
 }:
+let
+  servicePath = lib.concatStringsSep ":" [
+    "${toString config.home.profileDirectory}/bin"
+    "/run/current-system/sw/bin"
+  ];
+
+  browserExecutable = "${pkgs.chromium}/bin/chromium";
+in
 {
-  imports = [ inputs.hermes-webui-nix.homeModules.default ];
-  services.hermes-webui = {
-    enable = true;
-    host = "127.0.0.1";
-    port = 8787;
-    passwordFile = "${config.home.homeDirectory}/.config/hermes/webui-password";
-    environmentFile = config.sops.secrets."hermes_webui_env".path;
-    agentPackage = pkgs.hermes-agent;
-    browser.local.enable = true;
+  home.packages = [
+    pkgs.agent-browser
+    pkgs.docker
+    pkgs.nodejs
+    pkgs.ripgrep
+    pkgs.chromium
+  ];
+
+  systemd.user.services.hermes-gateway = {
+    Unit = {
+      Description = "Hermes Agent Gateway";
+      After = [ "network-online.target" ];
+      Wants = [ "network-online.target" ];
+    };
+    Install.WantedBy = [ "default.target" ];
+    Service = {
+      Environment = [
+        "HERMES_HOME=%h/.hermes"
+        "PATH=${servicePath}"
+        "AGENT_BROWSER_EXECUTABLE_PATH=${browserExecutable}"
+      ];
+      EnvironmentFile = config.sops.secrets."hermes_webui_env".path;
+      WorkingDirectory = "%h/.hermes";
+      ExecStart = "${pkgs.hermes-agent}/bin/hermes gateway run";
+      Restart = "always";
+      RestartSec = 5;
+      TimeoutStopSec = 210;
+    };
   };
 
-  sops.secrets = {
-    hermes_webui_password = {
-      path = "${config.home.homeDirectory}/.config/hermes/webui-password";
-      sopsFile = ../../secrets/agents.yaml;
-    };
-    hermes_webui_env = {
-      sopsFile = ../../secrets/agents.yaml;
-    };
+  sops.secrets."hermes_webui_env" = {
+    sopsFile = ../../secrets/agents.yaml;
   };
 }
