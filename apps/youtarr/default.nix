@@ -32,6 +32,7 @@ in
           extraOptions = [
             "--network=host"
             "--pull=newer"
+            "--stop-timeout=120"
           ];
           cmd = [
             "--port=3321"
