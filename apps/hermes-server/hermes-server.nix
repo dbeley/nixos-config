@@ -13,12 +13,29 @@ let
   browserExecutable = "${pkgs.chromium}/bin/chromium";
 in
 {
-  home.packages = [
-    pkgs.agent-browser
-    pkgs.docker
-    pkgs.nodejs
-    pkgs.ripgrep
-    pkgs.chromium
+  home.packages = with pkgs; [
+    agent-browser
+    docker
+    nodejs
+    ripgrep
+    chromium
+    msmtp
+    python3
+    # Desktop dependencies (headless Xfce on TigerVNC Xvnc)
+    tigervnc
+    xfwm4
+    xfce4-panel
+    xfdesktop
+    xfce4-settings
+    xfce4-terminal
+    dbus
+    xauth
+    xdpyinfo
+    xprop
+    xset
+    xsetroot
+    setxkbmap
+    dejavu_fonts
   ];
 
   systemd.user.services.hermes-gateway = {
