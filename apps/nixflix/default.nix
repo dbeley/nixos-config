@@ -224,6 +224,7 @@ in
     seerr = {
       enable = true;
       apiKey._secret = secrets."seerr_api_key".path;
+      settings.network.trustProxy = true;
     };
 
     recyclarr = {

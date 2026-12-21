@@ -56,7 +56,7 @@ boot-all-proxmox-era-vms:
 
 clean-proxmox-vm hostname ip:
   @echo "Cleaning on {{hostname}} at {{ip}}"
-  ssh david@{{ip}} "nh clean all --keep-since 7d --keep 3 && nix store gc"
+  ssh -t david@{{ip}} "nh clean all --keep-since 7d --keep 3 && nix store gc"
 
 clean:
   @echo "Cleaning old generations and garbage collecting"

@@ -24,8 +24,15 @@
     firewall.enable = lib.mkDefault true;
   };
 
-  systemd.services.NetworkManager.after = [ "iwd.service" ];
-  systemd.services.NetworkManager.wants = [ "iwd.service" ];
+  systemd = {
+    services.NetworkManager = {
+      after = [ "iwd.service" ];
+      wants = [ "iwd.service" ];
+    };
+    coredump.settings.Coredump = {
+      MaxUse = "200M";
+    };
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Paris";
