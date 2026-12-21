@@ -19,6 +19,10 @@ in
     pkgs.nodejs
     pkgs.ripgrep
     pkgs.chromium
+    # On the gateway service PATH: msmtp for cron report scripts,
+    # python3 for the pre_tool_call agent hook (`#!/usr/bin/env python3`).
+    pkgs.msmtp
+    pkgs.python3
   ];
 
   systemd.user.services.hermes-gateway = {
