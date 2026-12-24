@@ -344,6 +344,24 @@
         "type": "github"
       }
     },
+    "flake-parts_2": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib_2"
+      },
+      "locked": {
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": [
@@ -750,6 +768,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib_2": {
+      "locked": {
+        "lastModified": 1795928076,
+        "narHash": "sha256-2/n+aJ69nHqhMh3//zNOzohEu5bI29vtIhtXQ6Cns3M=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "052e13f3a0d2defdd6ac5024c21fc127d1da09ee",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -859,6 +892,7 @@
         "obra-superpowers": "obra-superpowers",
         "ponytail": "ponytail",
         "sops-nix": "sops-nix",
+        "steam-arm64-nix": "steam-arm64-nix",
         "stylix": "stylix",
         "symmetri": "symmetri",
         "systems": "systems",
@@ -924,6 +958,60 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
+        "type": "github"
+      }
+    },
+    "std": {
+      "inputs": {
+        "flake-parts": "flake-parts_2",
+        "git-hooks": [
+          "steam-arm64-nix",
+          "git-hooks"
+        ],
+        "nixpkgs": [
+          "steam-arm64-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798101024,
+        "narHash": "sha256-bCkzTGABRZlONfjtvP24DluRm/lU+wzYx95QQnMFBsc=",
+        "owner": "Daaboulex",
+        "repo": "nix-packaging-standard",
+        "rev": "1be9a881d89e3ecb76cab74d5016130102308bf7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Daaboulex",
+        "ref": "release",
+        "repo": "nix-packaging-standard",
+        "type": "github"
+      }
+    },
+    "steam-arm64-nix": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "git-hooks": [
+          "git-hooks"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "std": "std"
+      },
+      "locked": {
+        "lastModified": 1798119125,
+        "narHash": "sha256-gyeBN7siKPBLUTbIi/U0cM95ZOM9pTmfelEP6UxYtzI=",
+        "owner": "Daaboulex",
+        "repo": "steam-arm64-nix",
+        "rev": "03a6c5422a406cbb8ffe1d89b0df909d581e0039",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Daaboulex",
+        "repo": "steam-arm64-nix",
         "type": "github"
       }
     },
