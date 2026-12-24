@@ -205,6 +205,12 @@ let
       ];
       home = [ ../apps/steam/steam.nix ];
     };
+    steam-arm64 = {
+      system = [
+        ../apps/steam-arm64/default.nix
+      ];
+      home = [ ../apps/steam-arm64/steam-arm64.nix ];
+    };
     docker = {
       system = [
         ../apps/docker/default.nix
@@ -642,6 +648,7 @@ in
       "code-agents"
       "python"
       "kite"
+      "steam-arm64"
     ];
     extraHomeModules = [
       ../hosts/pocket-reform/games.nix

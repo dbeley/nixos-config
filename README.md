@@ -52,6 +52,7 @@
 - My own custom packages including [`autoscreen`](./apps/autoscreen/) (tool to take screenshots randomly each hour), [`mpdscrobble`](./apps/mpdscrobble/) (utility to send MPD listening history to Last.fm) and [`symmetri`](./apps/symmetri/) (custom system metrics collection service)
 - [`mpv` configuration with plugins](./apps/mpv/mpv.nix)
 - [`steam`](./apps/steam/) with Proton-GE and MangoHud performance overlay
+- [`steam-arm64`](./apps/steam-arm64/) for the aarch64 hosts: Valve's ARM64 Steam client, with FEX for x86 games
 - Backup scripts with [`rclone` and `restic`](./apps/restic/)
 - Support for [fingerprint scanner](./modules/common/fingerprint-scanner.nix), printers, bluetooth, [xbox gamepad](./modules/common/xbox.nix)
 
