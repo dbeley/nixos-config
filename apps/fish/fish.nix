@@ -55,12 +55,12 @@
       set -x VIRTUAL_ENV_DISABLE_PROMPT 1
       set -x EDITOR kak
       set -x IMG_VIEWER swayimg
+      if not set -q SSH_AUTH_SOCK; and test -S "$XDG_RUNTIME_DIR/gcr/ssh"
+        set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/gcr/ssh"
+      end
     '';
     loginShellInit = ''
       if status is-interactive; and test (tty) = /dev/tty1
-        if not set -q SSH_AUTH_SOCK
-          set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/gcr/ssh"
-        end
         if type -q sway
           exec sway
         else if type -q niri-session
