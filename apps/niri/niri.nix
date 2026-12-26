@@ -461,6 +461,7 @@
             window-rule = {
               _children = [
                 { match._props.app-id = "mpv"; }
+                { match._props.app-id = "org.jellyfin.JellyfinDesktop"; }
                 {
                   match._props = {
                     app-id = "firefox";

@@ -69,6 +69,8 @@
           exec desk-session
         else if type -q Hyprland
           exec ${config.home.homeDirectory}/.local/bin/wrappedhl
+        else if type -q umbriel
+          exec umbriel
         else
           XDG_SESSION_TYPE=wayland exec dbus-run-session gnome-session
         end

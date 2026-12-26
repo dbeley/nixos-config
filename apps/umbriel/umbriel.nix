@@ -67,12 +67,15 @@ in
         repeat_delay = 200;
       };
 
-      focus.follows_mouse = true;
+      focus.follows_mouse = "sloppy";
+
+      mouse.left_handed = true;
 
       touchpad = {
         tap = true;
         natural_scroll = true;
         click_method = "clickfinger";
+        left_handed = true;
       };
 
       cursor.hide_timeout_ms = 5000;
@@ -92,15 +95,16 @@ in
     #   border_width = 4;
     #   corner_radius = 12;
     #   shadow.enabled = false;
-    #   blur = {
-    #     enabled = true;
-    #     optimized = true;
-    #     passes = 3;
-    #     radius = 5;
-    #     noise = 0.0;
-    #     saturation = 1.5;
-    #   };
     # };
+    appearance.blur = {
+      enabled = true;
+      client_requests = false;
+      optimized = true;
+      passes = 3;
+      radius = 5;
+      noise = 0.0;
+      saturation = 1.5;
+    };
 
     colors.border = {
       focused = colors.base0D;
@@ -151,9 +155,9 @@ in
       (floatRule { app_id = "^swayimg$"; } { })
       (floatRule { app_id = "^imv$"; } { })
       (floatRule { app_id = "^zoom$"; } { })
-      (floatRule { app_id = "^org[.]keepassxc[.]KeePassXC$"; } {
-        block_capture = true;
-      })
+      (floatRule {
+        app_id = "^org[.]keepassxc[.]KeePassXC$";
+      } { block_capture = true; })
       (floatRule {
         app_id = "^steam$";
         title = "^Friends List$";
@@ -162,27 +166,83 @@ in
         app_id = "^steam$";
         title = "^Steam Settings$";
       } { })
+      (floatRule {
+        app_id = "^firefox$";
+        title = "^Picture-in-Picture$";
+      } { })
+      (floatRule {
+        app_id = "^jetbrains.*$";
+        title = "^Open File or Project$";
+      } { })
+      (floatRule {
+        app_id = "^jetbrains.*$";
+        title = "^Settings$";
+      } { })
+      (floatRule {
+        app_id = "^jetbrains.*$";
+        title = "^Confirm Exit$";
+      } { })
+      (floatRule {
+        app_id = "^jetbrains.*$";
+        title = "^Update Project$";
+      } { })
       (floatRule { title = "^(Ouvrir|Open|Enregistrer|Extension|Add).*$"; } { })
       (floatRule { app_id = "^com[.]ghostty[.]mpd-picker$"; } pickerGeometry)
       (floatRule { app_id = "^com[.]ghostty[.]real-book-picker$"; } pickerGeometry)
-      # {
-      #   match.is_focused = false;
-      #   opacity = 0.90;
-      # }
+      (floatRule
+        {
+          app_id = "^one[.]alynx[.]showmethekey$";
+          title = "^Floating Window - Show Me The Key$";
+        }
+        {
+          default_focused = false;
+          default_floating_size = {
+            width = 0.3;
+          };
+          default_floating_size_px = {
+            height = 120;
+          };
+          default_position = {
+            x = 0;
+            y = 72;
+            anchor = "bottom";
+          };
+          opacity = 0.7;
+        }
+      )
+      {
+        match.app_id = "^mpv$";
+        opacity = 1.0;
+      }
+      {
+        match.app_id = "^org[.]jellyfin[.]JellyfinDesktop$";
+        opacity = 1.0;
+      }
+      {
+        match = {
+          app_id = "^firefox$";
+          title = ".*[Yy][Oo][Uu][Tt][Uu][Bb][Ee].*";
+        };
+        opacity = 1.0;
+      }
+      {
+        match.is_focused = false;
+        opacity = 0.90;
+      }
     ];
 
-    # layer_rule = [
-    #   {
-    #     match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
-    #     blur = true;
-    #     blur_ignore_alpha = 0.5;
-    #     blur_popups = true;
-    #   }
-    #   {
-    #     match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
-    #     blur_optimized = false;
-    #   }
-    # ];
+    layer_rule = [
+      {
+        match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$";
+        blur = true;
+        blur_ignore_alpha = 0.5;
+        blur_popups = true;
+      }
+      {
+        match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$";
+        blur_optimized = false;
+      }
+    ];
 
     keybinds = {
       # launcher, applications, session
