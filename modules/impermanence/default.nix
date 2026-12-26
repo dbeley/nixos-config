@@ -47,7 +47,6 @@
       "Games"
       "Musique"
       "Nextcloud"
-      "nfs"
       ".cache/fish/generated_completions"
       ".cache/nix"
       ".cache/noctalia"
@@ -150,6 +149,10 @@
     "/persistent".neededForBoot = true;
     "/nix".neededForBoot = true;
   };
+
+  systemd.tmpfiles.rules = [
+    "d /home/${user}/nfs 0755 ${user} ${config.users.users.${user}.group} -"
+  ];
 
   boot.initrd.systemd = {
     services.impermanence-btrfs-rolling-root = {
