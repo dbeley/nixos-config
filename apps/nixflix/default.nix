@@ -180,6 +180,7 @@ in
         MusicFolder = "/mnt/nfs/WDC14/Musique/";
         LastFM.Enabled = true;
         DefaultLanguage = "fr";
+        DefaultReportRealPath = true;
       };
     };
 
