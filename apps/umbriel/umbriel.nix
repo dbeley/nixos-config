@@ -106,6 +106,24 @@ in
       saturation = 1.5;
     };
 
+    scratchpad = [
+      {
+        name = "scratch";
+      }
+      {
+        name = "keepassxc";
+        spawn_when_empty = "keepassxc";
+        hide_when_empty = true;
+        capture_launches = false;
+      }
+    ];
+
+    hot_corners.top_left = {
+      enabled = true;
+      delay_ms = 100;
+      action = "overview-toggle spread";
+    };
+
     colors.border = {
       focused = colors.base0D;
       unfocused = colors.base03;
@@ -155,9 +173,15 @@ in
       (floatRule { app_id = "^swayimg$"; } { })
       (floatRule { app_id = "^imv$"; } { })
       (floatRule { app_id = "^zoom$"; } { })
-      (floatRule {
-        app_id = "^org[.]keepassxc[.]KeePassXC$";
-      } { block_capture = true; })
+      (floatRule
+        {
+          app_id = "^org[.]keepassxc[.]KeePassXC$";
+        }
+        {
+          block_capture = true;
+          default_scratchpad = "keepassxc";
+        }
+      )
       (floatRule {
         app_id = "^steam$";
         title = "^Friends List$";
@@ -292,7 +316,7 @@ in
         repeat = false;
       };
       "Mod+N" = {
-        action = "spawn keepassxc";
+        action = "scratchpad-toggle keepassxc";
         repeat = false;
       };
       "Mod+F8" = {
@@ -453,6 +477,18 @@ in
         action = "overview-toggle";
         repeat = false;
       };
+      "Mod+Shift+Tab" = {
+        action = "overview-toggle spread";
+        repeat = false;
+      };
+      "Mod+dead_grave" = {
+        action = "overview-toggle spread";
+        repeat = false;
+      };
+      "Mod+grave" = {
+        action = "overview-toggle spread";
+        repeat = false;
+      };
       "Hiragana_Katakana" = {
         action = "overview-toggle";
         repeat = false;
@@ -474,12 +510,12 @@ in
         repeat = false;
       };
       "Mod+Shift+Backspace" = {
-        action = "window-move-to-scratchpad";
+        action = "window-move-to-scratchpad scratch";
         repeat = false;
       };
-      "Mod+Backspace" = "scratchpad-toggle";
+      "Mod+Backspace" = "scratchpad-toggle scratch";
       "Mod+Ctrl+Space" = {
-        action = "scratchpad-focus-next";
+        action = "scratchpad-focus-next scratch";
         repeat = false;
       };
 
