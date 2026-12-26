@@ -81,30 +81,36 @@ in
       cursor.hide_timeout_ms = 5000;
     };
 
-    # layout = {
-    #   gap = 16;
-    #   extent_presets = [
-    #     0.25
-    #     0.3333
-    #     0.5
-    #     0.6667
-    #   ];
-    # };
-
-    # appearance = {
-    #   border_width = 4;
-    #   corner_radius = 12;
-    #   shadow.enabled = false;
-    # };
-    appearance.blur = {
-      enabled = true;
-      client_requests = false;
-      optimized = true;
-      passes = 3;
-      radius = 5;
-      noise = 0.0;
-      saturation = 1.5;
+    layout = {
+      scrolling = {
+        default_extent_fraction = 0.5;
+        center_underfull_strip = true;
+      };
+      gap = 16;
+      extent_presets = [
+        0.25
+        0.3333
+        0.5
+        0.6667
+      ];
     };
+
+    appearance = {
+      border_width = 4;
+      corner_radius = 12;
+      # shadow.enabled = false;
+      blur = {
+        enabled = true;
+        client_requests = false;
+        optimized = true;
+        passes = 3;
+        radius = 5;
+        noise = 0.0;
+        saturation = 1.5;
+      };
+    };
+
+    workspaces.empty_above = true;
 
     scratchpad = [
       {
@@ -118,10 +124,15 @@ in
       }
     ];
 
+    animation = {
+      curve = "spring:1,1500";
+      overview.workspace_curve = "spring:1,1500";
+    };
+
     hot_corners.top_left = {
       enabled = true;
       delay_ms = 100;
-      action = "overview-toggle spread";
+      action = "overview-toggle";
     };
 
     colors.border = {
@@ -475,10 +486,6 @@ in
 
       "Mod+Tab" = {
         action = "overview-toggle";
-        repeat = false;
-      };
-      "Mod+Shift+Tab" = {
-        action = "overview-toggle spread";
         repeat = false;
       };
       "Mod+dead_grave" = {
