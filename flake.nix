@@ -203,6 +203,14 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+    steam-arm64-nix = {
+      url = "github:Daaboulex/steam-arm64-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        git-hooks.follows = "git-hooks";
+      };
+    };
   };
 
   outputs =
