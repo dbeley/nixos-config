@@ -302,18 +302,32 @@ let
     moonlight = {
       home = [ ../apps/moonlight/moonlight.nix ];
     };
-    code-agents = {
+    opencode = {
       home = [
-        # ../apps/cursor/cursor.nix
         ../apps/opencode/opencode.nix
         ../apps/openskills/openskills.nix
-        ../apps/pi/pi.nix
-        # ../apps/oh-my-pi/oh-my-pi.nix
-        # ../apps/oh-my-opencode/oh-my-opencode.nix
-        # ../apps/hermes/hermes.nix
         ../apps/rtk/rtk.nix
+      ];
+    };
+    goose = {
+      home = [
         ../apps/goose/goose.nix
-        # ../apps/herdr/herdr.nix
+        ../apps/openskills/openskills.nix
+        ../apps/rtk/rtk.nix
+      ];
+    };
+    pi = {
+      home = [
+        ../apps/pi/pi.nix
+        ../apps/openskills/openskills.nix
+        ../apps/rtk/rtk.nix
+      ];
+    };
+    hermes = {
+      home = [
+        ../apps/hermes/hermes.nix
+        ../apps/openskills/openskills.nix
+        ../apps/rtk/rtk.nix
       ];
     };
     hermes-server = {
@@ -515,13 +529,12 @@ in
       # "firefox"
       "zen-browser"
       "chromium"
-      "kite"
       # "qutebrowser"
       # "mpd"
-      "docker"
+      # "docker"
       "thunderbird"
       "python"
-      "code-agents"
+      "opencode"
       # "mullvad"
       # "ollama"
       "restic"
@@ -554,7 +567,7 @@ in
       "zen-browser"
       "chromium"
       "python"
-      "code-agents"
+      "opencode"
       "sops"
       "restic"
       "obs"
@@ -587,7 +600,7 @@ in
       "zen-browser"
       "chromium"
       "python"
-      "code-agents"
+      "opencode"
       "restic"
       "sops"
     ];
@@ -639,7 +652,7 @@ in
       "chromium"
       # "qutebrowser"
       "chawan"
-      "code-agents"
+      "goose"
       "python"
       "kite"
     ];
@@ -675,7 +688,7 @@ in
       "zen-browser"
       "chromium"
       "python"
-      "code-agents"
+      "opencode"
     ];
     extraModules = [
       inputs.nixos-hardware.nixosModules.common-cpu-amd

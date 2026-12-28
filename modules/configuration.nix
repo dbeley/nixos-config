@@ -61,6 +61,7 @@
       RuntimeMaxUse = "50M";
       RuntimeMaxFileSize = "10M";
     };
+    speechd.enable = false;
   };
 
   security = {

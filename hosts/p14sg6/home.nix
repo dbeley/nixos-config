@@ -5,7 +5,7 @@
 {
   home.packages = with pkgs; [
     # audacity
-    backrest
+    # backrest
     beets
     # discord
     # feishin

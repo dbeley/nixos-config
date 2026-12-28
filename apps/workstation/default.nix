@@ -17,7 +17,10 @@
       alsa.support32Bit = pkgs.stdenv.hostPlatform.isx86_64;
       pulse.enable = true;
     };
-    gvfs.enable = true;
+    gvfs = {
+      enable = true;
+      package = pkgs.gvfs;
+    };
     gnome = {
       gnome-keyring.enable = true;
       gcr-ssh-agent.enable = true;
