@@ -12,6 +12,7 @@
     enableFishIntegration = true;
     settings = {
       shell-integration-features = "ssh-terminfo,ssh-env";
+      gtk-single-instance = false;
       window-decoration = false;
       window-padding-y = 10;
       window-padding-x = 10;

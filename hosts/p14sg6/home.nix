@@ -8,8 +8,8 @@
     backrest
     beets
     # discord
-    feishin
-    heroic
+    # feishin
+    # heroic
     jellyfin-media-player
     losslesscut
     # musescore

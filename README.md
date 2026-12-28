@@ -29,6 +29,9 @@
     - Left handed input devices
     - Transparency with blur
     - Overview with unified background
+  - [Extensive `umbriel` configuration](./apps/umbriel/)
+    - Same config as niri
+    - Dedicated scratchpad for `keepassxc`
   - [Extensive `gnome` configuration](./apps/gnome/)
     - Configuration via dconf
     - Pre-installed extensions
@@ -57,7 +60,7 @@
 
 ## Hosts
 
-- **p14sg6**: Lenovo ThinkPad P14s Gen 6 (AMD Ryzen AI 7 350, 32GB RAM, niri, impermanence)
+- **p14sg6**: Lenovo ThinkPad P14s Gen 6 (AMD Ryzen AI 7 350, 32GB RAM, umbriel, impermanence)
 - **cf-qv1**: Panasonic Let's Note CF-QV1 (Intel Core i5-1145G7, 16GB RAM, niri, impermanence)
 - **sg13**: Silverstone SG13 (AMD Ryzen 9 5950X, RTX 3070, 32GB RAM, gnome)
 - **x1yoga**: Lenovo ThinkPad X1 Yoga Gen 5 (Intel Core i5-10210U, 8GB RAM, niri, impermanence)

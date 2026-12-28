@@ -17,8 +17,9 @@ attrset in `hosts/default.nix`, `ls apps/` and `just --list`.
 nix build .#checks.x86_64-linux.pre-commit-check --max-jobs 2
 ```
 
-Runs nixfmt, statix, deadnix, shellcheck, ruff and end-of-file-fixer (`just check`). `nix flake check`
-evaluates every host at once (12 GB+ RAM) and is not expected to run on a dev machine.
+Runs nixfmt, statix, deadnix, end-of-file-fixer, ruff, shellcheck, ripsecrets and
+detect-private-keys (`just check`). `nix flake check` evaluates every host at once (12 GB+ RAM)
+and is not expected to run on a dev machine.
 
 - **Host change:** `nixos-rebuild dry-activate --flake .#<host>` or `just build`
 - **Remote host:** `nix build .#nixosConfigurations.<host>.config.system.build.toplevel`
@@ -34,6 +35,7 @@ mkHost = {
   hostName,                                   # required
   stateVersion,                               # required
   system ? "x86_64-linux",
+  domain ? "home.dbeley.ovh",                 # defaultDomain; overridable per host
   profiles ? [],                              # names from moduleProfiles
   extraModules ? [],
   extraHomeModules ? [],
@@ -41,16 +43,12 @@ mkHost = {
 }
 ```
 
-The file also exports the `domain` specialArg used by every era VM service. Per-host
-layout: `hosts/<host>/{hardware-configuration.nix,home.nix}`.
+Each `moduleProfiles` entry can provide `system` and/or `home` module lists. `domain` is passed
+as a specialArg used by every era VM service. Per-host layout (some hosts add extra files):
+`hosts/<host>/{hardware-configuration.nix,home.nix}`.
 
 ## Non-obvious details
 
-- **Hyprland** (>= 0.53): hyprlang is gone. Config lives in
-  `wayland.windowManager.hyprland.settings` with `configType = "lua"` (rendered as
-  `~/.config/hypr/hyprland.lua`); dispatchers via `lib.generators.mkLuaInline`. Validate
-  with `Hyprland --verify-config` after pointing `XDG_CONFIG_HOME` at a dir containing
-  `hypr/hyprland.lua`. waybar 0.15 uses `hyprland/workspaces`, it has no `wlr/workspaces`.
 - **Impermanence/disko:** `hosts/<host>/hardware-configuration.nix` must exist (generate
   with `nixos-generate-config --no-filesystems`); an immutable user needs a password file
   at `/mnt/root/persistent/passwd_$USER` before install; persisted paths live in
@@ -67,9 +65,10 @@ layout: `hosts/<host>/{hardware-configuration.nix,home.nix}`.
 
 ## Secrets (sops-nix)
 
-Never commit plaintext secrets. `.sops.yaml` holds the age key and creation rules,
-ciphertext lives in `secrets/*.yaml`, the age key at `~/.config/sops/age/keys.txt`.
-Edit with `just secrets-edit`, inspect with `just secrets-view`. Enabling sops on a host
+Never commit plaintext secrets. `.sops.yaml` holds per-file creation rules and public age
+recipient keys; ciphertext lives in `secrets/*.yaml`, the private age key at
+`~/.config/sops/age/keys.txt`. Edit with `just secrets-edit [file]`, inspect with
+`just secrets-view [file]` (both default to `secrets/secrets.yaml`). Enabling sops on a host
 means the age key exists and `sops` is in its `profiles`.
 
 Secrets consumed by `environmentFile` / OCI `--env-file` **must** be stored as `KEY=VALUE`
@@ -78,19 +77,24 @@ lines, not raw values — systemd and podman's `--env-file` both expect that for
 | Secret | File | Format |
 |--------|------|--------|
 | `bookorbit_env`, `youtarr_env`, `yamtrack_env`, `navidrome_env` | `secrets/nixflix.yaml` | multi-line `KEY=VALUE` |
-| `trek_env`, `slskd_env`, `maloja_env` | `secrets/homelab.yaml` | multi-line `KEY=VALUE` |
+| `trek_env`, `maloja_env` | `secrets/homelab.yaml` | multi-line `KEY=VALUE` |
 | `opencode_env`, `zeroclaw_env`, `hermes_webui_env` | `secrets/agents.yaml` | multi-line `KEY=VALUE` |
 | `acme_ovh` | `secrets/acme.yaml` | multi-line `KEY=VALUE` |
 | `urbanterror_env` | `secrets/urbanterror.yaml` | multi-line `KEY=VALUE`; keys are Quake cvars (`rconpassword`, `sv_hostname`, …), `SETS_Admin`/`SETS_Location` set browser tags |
 
-Update with: `sops set <file> '["<key>"]' '"KEY=VALUE"'`
+Other entries in those files are scalar values (e.g. arr API keys/passwords, `slskd_*`,
+`paperless_admin_password`, `hermes_webui_password`, `secrets/tor.yaml`'s `tor_identity`) —
+store them raw, not as `KEY=VALUE`. Update with:
+`sops set <file> '["<key>"]' '"<value>"'` (or `'"KEY=VALUE"'` for env blobs).
 
 ## Build
 
 Builds go through `nh` (`programs.nh.enable`); `just --list` is the authoritative list of
 recipes (switch, boot, test, build, update, rollback, proxmox deploy, secrets, …).
 `HOST=<host>` in the environment or in `.env` selects the target host. GC is handled by
-`nh clean` (keeps 7 days + 5 generations); `nix.gc.automatic` is intentionally disabled.
+`nh clean` (keeps 7 days + 3 generations); `nix.gc.automatic` is intentionally disabled.
 
-System defaults (kernel, locale, NetworkManager/iwd, PipeWire, sudo-rs, zram, nh) live in
-`modules/configuration.nix` — read it instead of assuming.
+System defaults live in `modules/configuration.nix` (latest kernel, fr_FR locale,
+NetworkManager/iwd, sudo-rs, zram, nh, nix settings/hardening); workstation defaults (PipeWire,
+fonts, console keymap, earlyoom) live in `apps/workstation/default.nix` — read them instead of
+assuming.

@@ -88,9 +88,9 @@ in
       };
       gap = 16;
       extent_presets = [
-        0.25
-        0.3333
         0.5
+        0.3333
+        0.25
         0.6667
       ];
     };
@@ -281,7 +281,7 @@ in
 
     keybinds = {
       # launcher, applications, session
-      "Mod" = "spawn noctalia msg panel-toggle launcher";
+      "Mod+Space" = "spawn noctalia msg panel-toggle launcher";
       "Mod+Return" = {
         action = "spawn ghostty";
         repeat = false;

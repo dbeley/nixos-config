@@ -111,6 +111,7 @@
       ".local/share/IntoTheBreach"
       ".local/share/jellyfin-desktop"
       ".local/share/keyrings"
+      ".local/share/Meltytech/Shotcut"
       ".local/share/Monster Sanctuary"
       ".local/share/mpd"
       ".local/share/opencode"
