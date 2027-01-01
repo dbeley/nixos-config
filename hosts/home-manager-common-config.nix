@@ -26,6 +26,7 @@
       jq
       killall
       ncdu
+      prek
       ripgrep
     ];
   };
