@@ -6,12 +6,33 @@
   # overlays that should apply to all hosts (to fix build, fix bugs, etc.)
   nixpkgs.overlays = [
     inputs.nur.overlays.default
-    # hermes-agent is not in nixpkgs; expose llm-agents' package as
-    # `pkgs.hermes-agent` (used by apps/hermes-server). Its pythonRelaxDeps
-    # already covers the nixpkgs version bumps, so no extra patching here.
-    (_final: prev: {
-      hermes-agent = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.hermes-agent;
-    })
+    (
+      _final: prev:
+      let
+        python3 = prev.python3.override {
+          packageOverrides = _self: super: {
+            modal = super.modal.overridePythonAttrs (old: {
+              pypaBuildFlags = (old.pypaBuildFlags or [ ]) ++ [ "--skip-dependency-check" ];
+            });
+          };
+        };
+        hermes-agent' = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.hermes-agent;
+        hermes-agent-unwrapped =
+          (hermes-agent'.unwrapped.override { inherit python3; }).overridePythonAttrs
+            (old: {
+              pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [
+                "httptools"
+              ];
+              # Upstream wheel is named hermes_agent, not hermes_agent_unwrapped.
+              dontCheckPythonMetadata = true;
+            });
+      in
+      {
+        hermes-agent = hermes-agent'.override {
+          inherit hermes-agent-unwrapped;
+        };
+      }
+    )
     # (_: super: {
     # # to fix zoom memory leak, working version found here https://github.com/NixOS/nixpkgs/pull/361097
     # zoom-us = super.zoom-us.overrideAttrs (oldAttrs: {
