@@ -228,6 +228,10 @@ in
       settings.network.trustProxy = true;
     };
 
+    maintainerr = {
+      enable = true;
+    };
+
     recyclarr = {
       enable = true;
     };
