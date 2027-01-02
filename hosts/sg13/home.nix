@@ -7,6 +7,7 @@
   home.packages = with pkgs; [
     beets
     feishin
+    gnome-system-monitor
     nautilus
     papers
   ];

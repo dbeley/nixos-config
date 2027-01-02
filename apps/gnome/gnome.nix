@@ -87,6 +87,7 @@ with lib.hm.gvariant;
         "org.keepassxc.KeePassXC.desktop"
         "steam.desktop"
         "org.gnome.SystemMonitor.desktop"
+        "chromium-browser.desktop"
       ];
     };
     "org/gnome/settings-daemon/plugins/housekeeping" = {

@@ -61,7 +61,7 @@
       RuntimeMaxUse = "50M";
       RuntimeMaxFileSize = "10M";
     };
-    speechd.enable = false;
+    speechd.enable = lib.mkForce false;
   };
 
   security = {

@@ -680,7 +680,7 @@ in
     stateVersion = "24.11";
     profiles = [
       "workstation"
-      "bootloader-grub-uefi"
+      "bootloader-grub-bios"
       "openssh-server"
       "gnome"
       "steam"
